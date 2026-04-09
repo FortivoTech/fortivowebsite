@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fortivo Technologies | Telecom Cost Optimization for Commercial Real Estate</title>
+  <meta name="description" content="Fortivo Technologies audits your internet, voice, and networking spend across your entire CRE portfolio, eliminates billing errors, and reduces telecom costs — at no upfront cost to you." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Fortivo Technologies | Telecom Cost Optimization for Commercial Real Estate" />
+  <meta property="og:description" content="Fortivo audits your telecom spend, eliminates billing errors, and reduces costs across your portfolio — on a savings-share model with zero upfront fees." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fortivo.tech" />
+  <link rel="canonical" href="https://fortivo.tech" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0A1628;
+      --navy2:  #0d1e38;
+      --white:  #FFFFFF;
+      --blue:   #1E6FD9;
+      --blue2:  #1860c4;
+      --blue3:  #e8f0fc;
+      --gray:   #F4F6F9;
+      --gray2:  #e2e8f0;
+      --gray3:  #94a3b8;
+      --gray4:  #64748b;
+      --text:   #1e293b;
+      --green:  #16a34a;
+      --red:    #dc2626;
+      --radius: 10px;
+      --shadow: 0 4px 24px rgba(10, 22, 40, 0.10);
+      --shadow2: 0 2px 12px rgba(10, 22, 40, 0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Typography ───────────────────────────────────────────── */
+    h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.25rem); }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
+    h3 { font-size: 1.2rem; }
+    p  { color: var(--gray4); }
+
+    /* ── Layout Helpers ───────────────────────────────────────── */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section { padding: 88px 0; }
+    .section--gray { background: var(--gray); }
+    .section--navy {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .section--navy p { color: #94a3b8; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 14px;
+    }
+    .section-header {
+      max-width: 640px;
+      margin-bottom: 56px;
+    }
+    .section-header h2 { margin-bottom: 14px; }
+
+    /* ── Buttons ──────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: background 0.18s, transform 0.12s, box-shadow 0.18s;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 4px 18px rgba(30, 111, 217, 0.35);
+    }
+    .btn-primary:hover {
+      background: var(--blue2);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(30, 111, 217, 0.45);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.35);
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.6);
+    }
+    .btn-outline-blue {
+      background: transparent;
+      color: var(--blue);
+      border: 1.5px solid var(--blue);
+    }
+    .btn-outline-blue:hover {
+      background: var(--blue3);
+    }
+    .btn-lg {
+      padding: 17px 38px;
+      font-size: 1.05rem;
+    }
+
+    /* ── NAV ──────────────────────────────────────────────────── */
+    #nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 22, 40, 0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      max-width: 1120px;
+      margin: 0 auto;
+      gap: 24px;
+    }
+    .nav-logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .nav-logo span { color: var(--blue); }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      flex: 1;
+      justify-content: center;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta { flex-shrink: 0; }
+
+    /* Hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.25s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .nav-mobile {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background: var(--navy2);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.3s ease;
+    }
+    .nav-mobile.open { max-height: 400px; }
+    .nav-mobile a {
+      display: block;
+      padding: 14px 24px;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.15s;
+    }
+    .nav-mobile a:hover { background: rgba(255,255,255,0.05); color: var(--white); }
+    .nav-mobile .btn { margin: 14px 24px 18px; }
+
+    /* ── HERO ─────────────────────────────────────────────────── */
+    #hero {
+      background: var(--navy);
+      padding: 96px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -180px;
+      right: -200px;
+      width: 640px;
+      height: 640px;
+      background: radial-gradient(circle, rgba(30,111,217,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(30,111,217,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(30,111,217,0.12);
+      border: 1px solid rgba(30,111,217,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #7fb3f5;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+      flex-shrink: 0;
+    }
+    #hero h1 {
+      color: var(--white);
+      max-width: 780px;
+      margin-bottom: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    #hero h1 em {
+      font-style: normal;
+      color: #7fb3f5;
+    }
+    .hero-sub {
+      color: #94a3b8;
+      font-size: 1.1rem;
+      max-width: 620px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .trust-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gray3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-right: 6px;
+    }
+    .trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.65);
+      white-space: nowrap;
+    }
+    .trust-badge::before {
+      content: '✓';
+      color: #4ade80;
+      font-size: 0.75rem;
+    }
+
+    /* ── STATS ────────────────────────────────────────────────── */
+    #stats {
+      background: var(--blue);
+      padding: 64px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .stat-card {
+      padding: 40px 40px;
+      position: relative;
+      text-align: center;
+    }
+    .stat-card:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 20%;
+      height: 60%;
+      width: 1px;
+      background: rgba(255,255,255,0.2);
+    }
+    .stat-number {
+      font-size: clamp(2.4rem, 4vw, 3.2rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    .stat-desc {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      max-width: 220px;
+      margin: 0 auto;
+    }
+
+    /* ── SERVICES ─────────────────────────────────────────────── */
+    #services { background: var(--gray); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow2);
+      border: 1px solid var(--gray2);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .service-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: var(--blue3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+    }
+    .service-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--navy);
+    }
+    .service-card p {
+      font-size: 0.93rem;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .service-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 100px;
+      background: var(--blue3);
+      color: var(--blue);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── PROCESS ──────────────────────────────────────────────── */
+    #process { background: var(--white); }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 30px;
+      left: calc(12.5% + 30px);
+      right: calc(12.5% + 30px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--blue3) 100%);
+      z-index: 0;
+    }
+    .process-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .step-number {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 18px rgba(30,111,217,0.35);
+      flex-shrink: 0;
+    }
+    .process-step h3 {
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .process-step p {
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    /* ── HOW WE GET PAID ──────────────────────────────────────── */
+    #compensation { background: var(--gray); }
+    .comp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .comp-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow2);
+      border: 1px solid var(--gray2);
+    }
+    .comp-card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+    .comp-card h3 {
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .comp-card p {
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+    .comp-callout {
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 28px 40px;
+      text-align: center;
+    }
+    .comp-callout p {
+      color: var(--white);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .comp-callout p span { color: #7fb3f5; }
+
+    /* ── WHY FORTIVO ──────────────────────────────────────────── */
+    #why { background: var(--white); }
+    .compare-table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+    .compare-table th {
+      padding: 18px 24px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: left;
+      border-bottom: 2px solid var(--gray2);
+      background: var(--gray);
+      color: var(--navy);
+      letter-spacing: 0.02em;
+    }
+    .compare-table th.col-fortivo {
+      background: var(--blue);
+      color: var(--white);
+      text-align: center;
+    }
+    .compare-table th.col-fortivo-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .compare-table td {
+      padding: 17px 24px;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--gray2);
+      color: var(--text);
+    }
+    .compare-table td.col-criteria { font-weight: 600; color: var(--navy); }
+    .compare-table td.col-center { text-align: center; }
+    .compare-table td.col-fortivo {
+      background: rgba(30,111,217,0.05);
+      text-align: center;
+      border-left: 2px solid var(--blue);
+      border-right: 2px solid var(--blue);
+    }
+    .compare-table tr:last-child td.col-fortivo {
+      border-bottom: 2px solid var(--blue);
+      border-radius: 0 0 0 0;
+    }
+    .compare-table tr:hover td { background-color: var(--gray); }
+    .compare-table tr:hover td.col-fortivo { background-color: rgba(30,111,217,0.08); }
+    .check { color: var(--green); font-size: 1.15rem; font-weight: 700; }
+    .cross { color: var(--red); font-size: 1.1rem; }
+    .partial { color: #f59e0b; font-size: 0.85rem; font-weight: 600; }
+
+    /* ── TESTIMONIALS ─────────────────────────────────────────── */
+    #testimonials { background: var(--gray); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow2);
+      border: 1px solid var(--gray2);
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 20px;
+      left: 32px;
+      font-size: 5rem;
+      font-family: Georgia, serif;
+      color: var(--blue3);
+      line-height: 1;
+    }
+    .testimonial-text {
+      font-size: 1.0rem;
+      line-height: 1.7;
+      color: var(--text);
+      font-style: italic;
+      margin-bottom: 24px;
+      margin-top: 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .testimonial-meta strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+    .testimonial-meta span {
+      font-size: 0.8rem;
+      color: var(--gray3);
+    }
+    .stars {
+      color: #f59e0b;
+      font-size: 0.85rem;
+      margin-bottom: 2px;
+    }
+
+    /* ── GROWTH ROADMAP ───────────────────────────────────────── */
+    #roadmap { background: var(--navy); }
+    #roadmap .section-label { color: #7fb3f5; }
+    #roadmap h2 { color: var(--white); }
+    #roadmap p { color: #94a3b8; }
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .roadmap-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: var(--radius);
+      padding: 36px;
+      position: relative;
+      transition: background 0.2s;
+    }
+    .roadmap-card:hover { background: rgba(255,255,255,0.08); }
+    .roadmap-card.active {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+    .roadmap-card.active p { color: rgba(255,255,255,0.8); }
+    .roadmap-card.active .phase-label { color: rgba(255,255,255,0.65); background: rgba(255,255,255,0.15); }
+    .phase-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7fb3f5;
+      background: rgba(30,111,217,0.2);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .active-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.2);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+    .roadmap-card h3 {
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .roadmap-card p { font-size: 0.9rem; line-height: 1.65; }
+
+    /* ── CTA SECTION ──────────────────────────────────────────── */
+    #cta { background: var(--gray); }
+    .cta-inner { max-width: 720px; }
+    .cta-inner h2 { color: var(--navy); margin-bottom: 14px; }
+    .cta-inner > p { margin-bottom: 40px; font-size: 1.05rem; line-height: 1.7; }
+    .cta-steps {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
+    }
+    .cta-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1;
+      min-width: 180px;
+    }
+    .cta-step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .cta-step h4 { font-size: 0.95rem; color: var(--navy); margin-bottom: 3px; }
+    .cta-step p { font-size: 0.85rem; line-height: 1.5; }
+
+    /* Contact form */
+    .cta-form {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--gray2);
+      max-width: 560px;
+    }
+    .cta-form h3 { color: var(--navy); font-size: 1.2rem; margin-bottom: 6px; }
+    .cta-form > p { font-size: 0.9rem; margin-bottom: 24px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 11px 14px;
+      border: 1.5px solid var(--gray2);
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--white);
+      transition: border-color 0.15s, box-shadow 0.15s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(30,111,217,0.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #b0bec5; }
+    .form-submit {
+      width: 100%;
+      padding: 15px;
+      font-size: 1rem;
+    }
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--gray3);
+      text-align: center;
+      margin-top: 12px;
+    }
+    .cta-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    /* ── FOOTER ───────────────────────────────────────────────── */
+    #footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 48px 0 32px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .footer-brand h3 {
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--gray3);
+    }
+    .footer-brand a {
+      color: #7fb3f5;
+      transition: color 0.15s;
+    }
+    .footer-brand a:hover { color: var(--white); }
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      font-size: 0.88rem;
+      color: var(--gray3);
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: var(--gray3);
+    }
+
+    /* ── Form success ─────────────────────────────────────────── */
+    .form-success {
+      display: none;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      color: #166534;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .section { padding: 64px 0; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat-card::after { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .process-steps::before { display: none; }
+      .comp-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .roadmap-grid { grid-template-columns: 1fr; }
+      .cta-layout { grid-template-columns: 1fr; gap: 40px; }
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile { display: flex; }
+    }
+
+    @media (max-width: 640px) {
+      .process-steps { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .cta-steps { flex-direction: column; gap: 20px; }
+      .hero-ctas { flex-direction: column; align-items: flex-start; }
+      #stats { padding: 48px 0; }
+      .stat-card { padding: 28px 24px; }
+      .footer-top { flex-direction: column; gap: 24px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .cta-form { padding: 28px 20px; }
+      .service-card, .comp-card, .roadmap-card { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════
+     NAV
+══════════════════════════════════════════════════════════════ -->
+<header id="nav" role="banner">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Fortivo<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#why">Why Fortivo</a></li>
+        <li><a href="#cta">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#book" class="btn btn-primary nav-cta">Get a Free Audit →</a>
+    <button class="nav-hamburger" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMenu(this)">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="nav-mobile" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#process" onclick="closeMenu()">How It Works</a>
+    <a href="#why" onclick="closeMenu()">Why Fortivo</a>
+    <a href="#cta" onclick="closeMenu()">Contact</a>
+    <a href="#book" class="btn btn-primary" onclick="closeMenu()">Get a Free Audit →</a>
+  </nav>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════════ -->
+<section id="hero" aria-label="Hero">
+  <div class="container hero-inner">
+    <div class="hero-eyebrow">Telecom Cost Optimization for CRE</div>
+    <h1>Your buildings are overpaying<br/>for connectivity.<br/><em>We fix that — at no cost to you.</em></h1>
+    <p class="hero-sub">Fortivo Technologies audits your internet, voice, and networking spend across your entire portfolio, eliminates billing errors, replaces outdated infrastructure, and places you with the right carriers — all on a savings-share model with zero upfront fees.</p>
+    <div class="hero-ctas">
+      <a href="#book" class="btn btn-primary btn-lg">Book a Free Tech Audit</a>
+      <a href="#compensation" class="btn btn-secondary btn-lg">See How We Get Paid</a>
+    </div>
+    <div class="trust-badges">
+      <span class="trust-label">Trusted network:</span>
+      <span class="trust-badge">Sandler Partners</span>
+      <span class="trust-badge">Telarus</span>
+      <span class="trust-badge">Avant</span>
+      <span class="trust-badge">200+ Providers</span>
+      <span class="trust-badge">No Vendor Lock-In</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     STATS
+══════════════════════════════════════════════════════════════ -->
+<section id="stats" aria-label="Key statistics">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">80%</div>
+        <p class="stat-desc">of organizations overspend on telecom due to unmanaged contracts</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5–12%</div>
+        <p class="stat-desc">of telecom invoices contain billing errors — most go undetected for years</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">15–35%</div>
+        <p class="stat-desc">average first-year savings Fortivo clients realize after an audit</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SERVICES
+══════════════════════════════════════════════════════════════ -->
+<section id="services" class="section section--gray" aria-labelledby="services-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">What We Do</span>
+      <h2 id="services-heading">Four ways Fortivo reduces your connectivity costs</h2>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">🔍</div>
+        <h3>Telecom Audit</h3>
+        <p>We review every invoice, contract, and line item across your portfolio. We identify overcharges, unused services, and contract violations — and produce a clear savings report within 30 days.</p>
+        <span class="service-tag">No cost. No commitment.</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🤝</div>
+        <h3>Network Sourcing &amp; Renegotiation</h3>
+        <p>Using relationships with 200+ carriers, we source competitive bids, renegotiate existing contracts, and place you with the provider that delivers the best value — not the one with the biggest sales team.</p>
+        <span class="service-tag">Vendor-neutral</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Copper-to-Fiber Migration</h3>
+        <p>Legacy copper infrastructure is costing your buildings in reliability, speed, and long-term carrier options. We advise on and coordinate fiber upgrades that reduce costs and future-proof your properties.</p>
+        <span class="service-tag">Infrastructure advisory</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Ongoing Invoice Monitoring</h3>
+        <p>Billing errors don't stop after the first audit. We monitor your invoices monthly, flag anomalies, manage disputes with carriers, and ensure your realized savings are maintained over time.</p>
+        <span class="service-tag">Monthly oversight</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PROCESS
+══════════════════════════════════════════════════════════════ -->
+<section id="process" class="section" aria-labelledby="process-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">The Process</span>
+      <h2 id="process-heading">From audit to savings in four steps</h2>
+      <p>We designed our process to require minimal time from your team. No IT involvement needed to get started.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-number">1</div>
+        <h3>Audit</h3>
+        <p>We collect your current invoices and contracts. No IT involvement required.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">2</div>
+        <h3>Report</h3>
+        <p>We deliver a clear savings report within 30 days — line by line, no jargon.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">3</div>
+        <h3>Optimize</h3>
+        <p>We renegotiate, replace, or eliminate services on your behalf.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">4</div>
+        <h3>Monitor</h3>
+        <p>We track invoices monthly and keep your savings intact long-term.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     HOW WE GET PAID
+══════════════════════════════════════════════════════════════ -->
+<section id="compensation" class="section section--gray" aria-labelledby="compensation-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Compensation Model</span>
+      <h2 id="compensation-heading">How Fortivo gets paid — and why it aligns with you</h2>
+      <p>We don't charge consulting fees. Our revenue is tied directly to your results.</p>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="comp-card-icon">🏦</div>
+        <h3>Carrier Commissions</h3>
+        <p>When we place or renegotiate a service on your behalf, carriers pay us a commission — the same way a mortgage broker is paid by the lender, not the borrower. Your rates are not affected.</p>
+      </div>
+      <div class="comp-card">
+        <div class="comp-card-icon">📈</div>
+        <h3>Savings Share</h3>
+        <p>For documented cost reductions from our audit work, we receive a percentage of the realized savings over a 12–36 month period. If we don't find savings, we don't get paid.</p>
+      </div>
+    </div>
+    <div class="comp-callout">
+      <p>No retainers. &nbsp;No hourly fees. &nbsp;No upfront cost. &nbsp;<span>Our incentives are fully aligned with yours.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     WHY FORTIVO
+══════════════════════════════════════════════════════════════ -->
+<section id="why" class="section" aria-labelledby="why-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Why Fortivo</span>
+      <h2 id="why-heading">See how we stack up</h2>
+      <p>Fortivo is built specifically for commercial real estate — not retrofitted from an enterprise telecom tool or locked to a single carrier's interests.</p>
+    </div>
+    <div class="compare-table-wrap" role="region" aria-label="Comparison table" tabindex="0">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col" style="width:30%">Criteria</th>
+            <th scope="col" class="col-center" style="width:20%">Direct Carrier</th>
+            <th scope="col" class="col-center" style="width:25%">TEM Software<br/><small style="font-weight:400;font-size:0.75rem">(Tangoe / Calero)</small></th>
+            <th scope="col" class="col-fortivo" style="width:25%">
+              <div class="col-fortivo-label">★ Fortivo Technologies</div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-criteria">Vendor neutral</td>
+            <td class="col-center"><span class="cross">✗</span></td>
+            <td class="col-center"><span class="partial">Partial</span></td>
+            <td class="col-fortivo"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td class="col-criteria">CRE-specific expertise</td>
+            <td class="col-center"><span class="cross">✗</span></td>
+            <td class="col-center"><span class="cross">✗</span></td>
+            <td class="col-fortivo"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td class="col-criteria">No upfront cost</td>
+            <td class="col-center"><span class="check">✓</span></td>
+            <td class="col-center"><span class="cross">✗</span></td>
+            <td class="col-fortivo"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td class="col-criteria">Access to 200+ providers</td>
+            <td class="col-center"><span class="cross">✗</span></td>
+            <td class="col-center"><span class="partial">Partial</span></td>
+            <td class="col-fortivo"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td class="col-criteria">Human advisory</td>
+            <td class="col-center"><span class="partial">Limited</span></td>
+            <td class="col-center"><span class="cross">✗</span></td>
+            <td class="col-fortivo"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td class="col-criteria">Savings-aligned compensation</td>
+            <td class="col-center"><span class="cross">✗</span></td>
+            <td class="col-center"><span class="cross">✗</span></td>
+            <td class="col-fortivo"><span class="check">✓</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════════════════════════ -->
+<section id="testimonials" class="section section--gray" aria-labelledby="testimonials-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Client Results</span>
+      <h2 id="testimonials-heading">Real savings. Real portfolios.</h2>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Fortivo found $3,200/month in billing errors across our 12-building portfolio that we'd been paying for two years. The audit took less than a month and cost us nothing."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">PM</div>
+          <div class="testimonial-meta">
+            <strong>Property Manager</strong>
+            <span>Multi-site CRE Portfolio</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"We inherited three different carrier contracts when we acquired the asset. Fortivo untangled all of it, renegotiated two contracts, and got us onto fiber in the main building."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AM</div>
+          <div class="testimonial-meta">
+            <strong>Asset Manager</strong>
+            <span>Commercial Office REIT</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     GROWTH ROADMAP
+══════════════════════════════════════════════════════════════ -->
+<section id="roadmap" class="section section--navy" aria-labelledby="roadmap-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Growth Roadmap</span>
+      <h2 id="roadmap-heading">Where we're going</h2>
+      <p>Built for CRE today. Expanding across industries tomorrow.</p>
+    </div>
+    <div class="roadmap-grid">
+
+      <div class="roadmap-card active">
+        <span class="active-badge">Active Now</span>
+        <span class="phase-label">Phase 1</span>
+        <h3>Commercial Real Estate</h3>
+        <p>Multi-site property managers, asset managers, and portfolio owners. Audit, optimize, migrate.</p>
+      </div>
+
+      <div class="roadmap-card">
+        <span class="phase-label">Phase 2</span>
+        <h3>Cross-vertical Partnerships</h3>
+        <p>Referral network with utility brokers, tax credit advisors, and supply chain optimization firms.</p>
+      </div>
+
+      <div class="roadmap-card">
+        <span class="phase-label">Phase 3</span>
+        <h3>SMB Expansion</h3>
+        <p>Healthcare, hospitality, and retail chains with similar multi-site telecom complexity.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     CTA SECTION
+══════════════════════════════════════════════════════════════ -->
+<section id="cta" class="section section--gray" aria-labelledby="cta-heading">
+  <div class="container">
+    <div class="cta-layout">
+
+      <div class="cta-inner">
+        <span class="section-label">Get Started</span>
+        <h2 id="cta-heading">See what you're actually paying for.</h2>
+        <p>A Fortivo audit is free, takes less than 30 days, and requires nothing from your IT team. Most clients find savings on the first review.</p>
+
+        <div class="cta-steps">
+          <div class="cta-step">
+            <div class="cta-step-num">1</div>
+            <div>
+              <h4>Book a call</h4>
+              <p>15 minutes, no commitment</p>
+            </div>
+          </div>
+          <div class="cta-step">
+            <div class="cta-step-num">2</div>
+            <div>
+              <h4>Share your invoices</h4>
+              <p>We handle the analysis</p>
+            </div>
+          </div>
+          <div class="cta-step">
+            <div class="cta-step-num">3</div>
+            <div>
+              <h4>Get your savings report</h4>
+              <p>Clear, line-by-line, within 30 days</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="#book" id="book" class="btn btn-primary btn-lg">Book Your Free Audit →</a>
+      </div>
+
+      <div>
+        <div class="cta-form" role="region" aria-label="Contact form">
+          <h3>Request Your Free Audit</h3>
+          <p>Fill in your details and we'll be in touch within one business day.</p>
+          <div class="form-success" id="formSuccess" role="alert">
+            ✓ Thanks! We'll be in touch within one business day.
+          </div>
+          <form id="contactForm" action="https://formspree.io/f/PLACEHOLDER" method="POST" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" name="firstName" placeholder="Jane" required autocomplete="given-name" />
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name *</label>
+                <input type="text" id="lastName" name="lastName" placeholder="Smith" required autocomplete="family-name" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Work Email *</label>
+              <input type="email" id="email" name="email" placeholder="jane@company.com" required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="company">Company / Portfolio Name</label>
+              <input type="text" id="company" name="company" placeholder="Acme Real Estate Group" autocomplete="organization" />
+            </div>
+            <div class="form-group">
+              <label for="properties">Number of Properties</label>
+              <select id="properties" name="properties">
+                <option value="">Select a range…</option>
+                <option value="1-5">1 – 5 properties</option>
+                <option value="6-20">6 – 20 properties</option>
+                <option value="21-50">21 – 50 properties</option>
+                <option value="51+">51+ properties</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Anything else we should know?</label>
+              <textarea id="message" name="message" placeholder="Current carriers, rough monthly telecom spend, specific pain points…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit">Send My Audit Request →</button>
+            <p class="form-note">No upfront fees · No commitment · Response within 1 business day</p>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════════ -->
+<footer id="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>Fortivo Technologies LLC</h3>
+          <p>
+            <a href="https://fortivo.tech">fortivo.tech</a>
+            &nbsp;·&nbsp;
+            <a href="mailto:info@fortivo.tech">info@fortivo.tech</a>
+          </p>
+          <p style="margin-top:6px;">Telecom cost optimization for commercial real estate.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#services">Services</a>
+          <a href="#process">How It Works</a>
+          <a href="#why">Why Fortivo</a>
+          <a href="#cta">Contact</a>
+          <a href="#">Privacy Policy</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Fortivo Technologies LLC. All rights reserved.</p>
+        <p>Carrier-neutral. Savings-aligned. No upfront fees.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════════════ -->
+<script>
+  /* ── Year ───────────────────────────────────── */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ── Mobile nav ─────────────────────────────── */
+  function toggleMenu(btn) {
+    const menu = document.getElementById('mobileMenu');
+    const open = menu.classList.toggle('open');
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+  }
+  function closeMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const btn  = document.querySelector('.nav-hamburger');
+    menu.classList.remove('open');
+    btn.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+
+  /* ── Sticky nav shadow ──────────────────────── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.boxShadow = window.scrollY > 10
+      ? '0 2px 20px rgba(0,0,0,0.25)'
+      : 'none';
+  }, { passive: true });
+
+  /* ── Contact form (Formspree AJAX) ──────────── */
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    const originalText = btn.textContent;
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+
+    try {
+      const data = new FormData(form);
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+      } else {
+        throw new Error('Network response was not ok');
+      }
+    } catch {
+      btn.textContent = 'Error — please email info@fortivo.tech';
+      btn.style.background = '#dc2626';
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 4000);
+    }
+  });
+
+  /* ── Smooth scroll for anchor links ─────────── */
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = nav.offsetHeight + 12;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+        closeMenu();
+      }
+    });
+  });
+
+  /* ── Fade-in on scroll (subtle) ─────────────── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  const animItems = [
+    '.service-card', '.process-step', '.comp-card',
+    '.testimonial-card', '.roadmap-card', '.stat-card'
+  ];
+  document.querySelectorAll(animItems.join(',')).forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(18px)';
+    el.style.transition = `opacity 0.5s ease ${(i % 4) * 0.08}s, transform 0.5s ease ${(i % 4) * 0.08}s`;
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
